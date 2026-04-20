@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nízké železo – Výsledek kvízu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --pink:#ed5891;--pink-light:#fce8f3;--pink-pale:#fff5fa;--pink-deep:#c4356d;
+  --dark:#2a1a22;--muted:#7a5a6a;--border:#f0c8de;--white:#ffffff;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
+}
+body{font-family:var(--sans);background:var(--pink-pale);color:var(--dark);line-height:1.7;font-size:16px;}
+
+.hero{background:var(--white);border-bottom:1px solid var(--border);padding:3rem 1.5rem 2.5rem;text-align:center;}
+.quiz-badge{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--pink);background:var(--pink-light);border:1px solid var(--border);padding:6px 20px;border-radius:100px;margin-bottom:2rem;}
+.hero-result-label{font-size:13px;color:var(--muted);letter-spacing:.05em;margin-bottom:.25rem;}
+.hero-title{font-family:var(--serif);font-size:clamp(42px,8vw,72px);font-weight:300;color:var(--dark);line-height:1.05;margin-bottom:1.25rem;letter-spacing:-.02em;}
+.hero-title em{font-style:italic;color:var(--pink);}
+.hero-subtitle{font-size:clamp(16px,2.5vw,19px);font-weight:300;color:var(--muted);max-width:520px;margin:0 auto 2rem;}
+.cta-btn{display:inline-block;background:var(--pink);color:var(--white);font-family:var(--sans);font-size:15px;font-weight:500;padding:16px 40px;border-radius:100px;text-decoration:none;letter-spacing:.02em;border:none;cursor:pointer;transition:background .2s;}
+.cta-btn:hover{background:var(--pink-deep);}
+.cta-subtext{font-size:12px;color:var(--muted);margin-top:.75rem;font-style:italic;}
+
+.ornament{display:flex;align-items:center;gap:1rem;justify-content:center;margin-bottom:2rem;}
+.ornament-line{width:60px;height:1px;background:var(--border);}
+.ornament-dot{width:6px;height:6px;border-radius:50%;background:var(--pink);opacity:.6;}
+
+.section{max-width:680px;margin:0 auto;padding:3rem 1.5rem;}
+.section-label{font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--pink);margin-bottom:.75rem;}
+.section-title{font-family:var(--serif);font-size:clamp(28px,5vw,42px);font-weight:300;color:var(--dark);line-height:1.15;margin-bottom:1.5rem;}
+.section-title em{font-style:italic;color:var(--pink);}
+.prose{font-size:16px;color:#4a3040;line-height:1.8;margin-bottom:1.25rem;}
+
+.symptoms-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:2rem;margin:2rem 0;}
+.symptoms-card-title{font-family:var(--serif);font-size:20px;font-weight:400;font-style:italic;color:var(--dark);margin-bottom:1.25rem;}
+.symptom-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;}
+@media(max-width:500px){.symptom-list{grid-template-columns:1fr;}}
+.symptom-list li{font-size:14px;color:#4a3040;padding:.5rem 0 .5rem 1.4rem;position:relative;border-bottom:1px solid var(--pink-light);display:flex;align-items:center;}
+.symptom-list li::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:var(--pink);flex-shrink:0;}
+
+.urgency-section{background:linear-gradient(135deg,var(--pink-light) 0%,#fff0f7 100%);border:1px solid var(--border);border-radius:20px;padding:2.5rem 2rem;margin:2rem 0;}
+.urgency-title{font-family:var(--serif);font-size:clamp(22px,4vw,32px);font-weight:300;color:var(--dark);line-height:1.2;margin-bottom:1.25rem;}
+.urgency-title em{color:var(--pink);font-style:italic;}
+.worsening-list{list-style:none;margin:1rem 0;}
+.worsening-list li{font-size:15px;color:#4a3040;padding:.6rem 0 .6rem 1.5rem;position:relative;border-bottom:1px solid rgba(237,88,145,.12);}
+.worsening-list li::before{content:'→';position:absolute;left:0;color:var(--pink);font-size:13px;top:.65rem;}
+
+.moment-box{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:2rem;margin:2rem 0;text-align:center;}
+.moment-quote{font-family:var(--serif);font-size:clamp(20px,3.5vw,28px);font-weight:300;font-style:italic;color:var(--dark);line-height:1.4;margin-bottom:.75rem;}
+.moment-quote em{color:var(--pink);}
+.moment-sub{font-size:14px;color:var(--muted);}
+
+.course-section{background:var(--white);border:1px solid var(--border);border-radius:24px;overflow:hidden;margin:2.5rem 0;}
+.course-header{background:var(--pink);padding:2.5rem 2rem 2rem;color:var(--white);text-align:center;}
+.course-eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.85;margin-bottom:.75rem;}
+.course-title{font-family:var(--serif);font-size:clamp(26px,5vw,42px);font-weight:300;line-height:1.1;margin-bottom:.75rem;}
+.course-price-old{font-size:14px;opacity:.7;text-decoration:line-through;margin-bottom:.25rem;}
+.course-price{font-family:var(--serif);font-size:48px;font-weight:600;line-height:1;margin-bottom:.5rem;}
+.course-price-note{font-size:13px;opacity:.85;font-style:italic;}
+.course-body{padding:2rem;}
+.lessons-list{list-style:none;margin-bottom:1.5rem;}
+.lessons-list li{display:flex;align-items:flex-start;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--pink-light);}
+.lesson-num{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--pink);line-height:1;min-width:28px;margin-top:2px;}
+.lesson-title{font-weight:500;color:var(--dark);margin-bottom:.15rem;font-size:15px;}
+.lesson-desc{font-size:14px;color:var(--muted);}
+.bonuses{background:var(--pink-light);border-radius:14px;padding:1.5rem;margin:1.5rem 0;}
+.bonuses-title{font-family:var(--serif);font-size:18px;font-weight:400;font-style:italic;color:var(--dark);margin-bottom:1rem;}
+.bonus-item{font-size:14px;color:#4a3040;padding:.4rem 0 .4rem 1.25rem;position:relative;}
+.bonus-item::before{content:'✦';position:absolute;left:0;color:var(--pink);font-size:10px;top:.5rem;}
+.course-cta-wrap{text-align:center;padding:1.5rem 0 .5rem;}
+.safety-badges{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-top:1rem;}
+.safety-badge{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:.4rem;}
+.safety-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--pink);opacity:.5;flex-shrink:0;}
+
+.about-section{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 1.5rem;}
+.about-inner{max-width:680px;margin:0 auto;}
+.about-label{font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--pink);margin-bottom:1rem;}
+.about-name{font-family:var(--serif);font-size:clamp(28px,5vw,40px);font-weight:300;margin-bottom:.5rem;}
+.about-credentials{font-size:13px;color:var(--muted);font-style:italic;margin-bottom:1.5rem;line-height:1.6;}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin:2rem 0;}
+.testimonial{background:var(--pink-light);border-radius:16px;padding:1.25rem;border:1px solid var(--border);}
+.testimonial-text{font-family:var(--serif);font-size:16px;font-style:italic;color:var(--dark);line-height:1.6;margin-bottom:.75rem;}
+.testimonial-author{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.05em;}
+
+.faq-item{border-bottom:1px solid var(--border);padding:1.25rem 0;}
+.faq-q{font-family:var(--serif);font-size:18px;font-weight:400;color:var(--dark);margin-bottom:.5rem;}
+.faq-a{font-size:15px;color:var(--muted);line-height:1.7;}
+
+.final-cta{background:var(--dark);color:var(--white);text-align:center;padding:4rem 1.5rem;}
+.final-cta-title{font-family:var(--serif);font-size:clamp(32px,6vw,56px);font-weight:300;line-height:1.1;margin-bottom:1rem;}
+.final-cta-title em{color:var(--pink);font-style:italic;}
+.final-cta-sub{font-size:15px;opacity:.65;margin-bottom:2.5rem;max-width:460px;margin-left:auto;margin-right:auto;}
+.cta-btn-light{display:inline-block;background:var(--white);color:var(--pink);font-family:var(--sans);font-size:15px;font-weight:500;padding:16px 40px;border-radius:100px;text-decoration:none;border:none;cursor:pointer;}
+.cta-btn-light:hover{opacity:.92;}
+.ps-text{font-size:13px;opacity:.5;margin-top:2rem;font-style:italic;max-width:480px;margin-left:auto;margin-right:auto;}
+
+footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.06);text-align:center;padding:1.5rem;color:rgba(255,255,255,.3);font-size:12px;}
+footer a{color:rgba(255,255,255,.4);text-decoration:none;}
+footer a:hover{color:var(--pink);}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="quiz-badge">Výsledek tvého kvízu</div>
+  <p class="hero-result-label">Tvůj hormonální profil ukazuje na</p>
+  <h1 class="hero-title"><em>Nízké</em> železo</h1>
+  <p class="hero-subtitle">Tohle vysvětluje, proč jsi pořád unavená – i když spíš dost.</p>
+  <a href="https://www.zenskacyklicnost.com/ceny/payment/eyJpbnRlZ3JhdGlvbkRhdGEiOnt9LCJwbGFuSWQiOiI0OWQ0ZmZlYy1iODM0LTQ5ODctOGZlMi0zODI2NTEwYzVmNGUiLCJjaGVja291dEZsb3dJZCI6IjBkZWIxNTdmLTk3ZTMtNDNkMy05ZDcxLWRiYTMwYzE2NTk2YSJ9" class="cta-btn">Chci Železnou strategii za 297 Kč</a>
+  <p class="cta-subtext">Jen pro tebe, jako ženu která vyplnila kvíz · Normálně 997 Kč</p>
+</section>
+
+<!-- CO TO ZNAMENÁ -->
+<div class="section">
+  <div class="ornament"><div class="ornament-line"></div><div class="ornament-dot"></div><div class="ornament-line"></div></div>
+  <p class="section-label">Co to znamená</p>
+  <h2 class="section-title">Železo není jen<br>„něco <em>v krvi</em>"</h2>
+  <p class="prose">Železo doručuje kyslík do každé buňky tvého těla. Když ho máš málo, tělo sice dýchá – ale buňky fungují, jako by neměly palivo. Jsou unavené, zpomalené, přetížené.</p>
+  <p class="prose">U žen je tohle extrémně opomíjené téma. S každou menstruací o železo přicházíme a málokdy ho stíháme efektivně doplnit. A potom se cítíme jako vybité baterky – a nevíme proč.</p>
+
+  <div class="symptoms-card">
+    <p class="symptoms-card-title">Tělo ti to dává najevo takto:</p>
+    <ul class="symptom-list">
+      <li>Neustálá únava, hlavně odpoledne</li>
+      <li>Padání vlasů ve sprše nebo při česání</li>
+      <li>Silná nebo dlouhá menstruace</li>
+      <li>Bušení srdce, zadýchávání do schodů</li>
+      <li>Horší PMS – únava, podrážděnost, chutě</li>
+      <li>Pocit, že „něco není v pořádku"</li>
+    </ul>
+  </div>
+  <p class="prose" style="font-style:italic;color:var(--pink);">Tohle není slabost. Je to deficit, který potřebuje strategii.</p>
+</div>
+
+<!-- URGENCY -->
+<div style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+<div class="section">
+  <div class="urgency-section">
+    <h2 class="urgency-title">Proč to řešit teď,<br>a ne <em>„až někdy"</em></h2>
+    <p class="prose">Čím déle jedeš s nízkým železem, tím víc se situace prohlubuje. Tělo začne vypínat to, co považuje za nepodstatné.</p>
+    <ul class="worsening-list">
+      <li>Únava se prohlubuje a stává se chronickou</li>
+      <li>Vlasy padají víc a víc</li>
+      <li>Libido mizí – tělo šetří energii</li>
+      <li>Metabolismus zpomaluje</li>
+    </ul>
+    <p class="prose" style="margin-top:1.25rem;">Tohle není fáze. Je to deficit, který potřebuje strategii – ne jen tip „jez víc masa".</p>
+  </div>
+
+  <div class="moment-box">
+    <p class="moment-quote">Kvíz vyplňuješ, protože to bereš vážně.<br><em>Tenhle moment je vzácný – využij ho.</em></p>
+    <p class="moment-sub">Jednou za čas se zastavíš a řekneš si: chci to změnit. Teď jsi tady.</p>
+  </div>
+</div>
+</div>
+
+<!-- KURZ -->
+<div class="section" id="kurzik">
+  <div class="ornament"><div class="ornament-line"></div><div class="ornament-dot"></div><div class="ornament-line"></div></div>
+  <p class="section-label">Mini videonávod</p>
+  <h2 class="section-title">Železná strategie<br>pro <em>tvůj cyklus</em></h2>
+  <p class="prose">Přestaň doplňovat železo naslepo. Začni mít strategii, která respektuje tvoje ztráty, příjem, vstřebávání i cyklus. Konkrétně, prakticky, krok za krokem.</p>
+
+  <div class="course-section">
+    <div class="course-header">
+      <p class="course-eyebrow">Videonávod · Okamžitý přístup</p>
+      <h3 class="course-title">Železná strategie</h3>
+      <p class="course-price-old">Normálně 997 Kč</p>
+      <p class="course-price">297 Kč</p>
+      <p class="course-price-note">Jen pro tebe, jako ženu která přišla přes kvíz</p>
+    </div>
+    <div class="course-body">
+      <ul class="lessons-list">
+        <li><span class="lesson-num">1</span><div><p class="lesson-title">Diagnostika – kde je tvůj problém</p><p class="lesson-desc">Rozlišíme, jestli jsou tvé potíže o ztrátách, nízkém příjmu nebo slabém vstřebávání. Mini test ti ukáže, kde ti železo utíká.</p></div></li>
+        <li><span class="lesson-num">2</span><div><p class="lesson-title">Cyklická strava – jak to propojit s cyklem</p><p class="lesson-desc">Naučíš se plánovat jídla podle fází cyklu tak, aby se železo skutečně vstřebalo.</p></div></li>
+        <li><span class="lesson-num">3</span><div><p class="lesson-title">3 konkrétní kroky k vyšším zásobám</p><p class="lesson-desc">Laboratorní checklist, Iron Plate pravidla a top potraviny + rychlé šablony jídel na 15 minut.</p></div></li>
+        <li><span class="lesson-num">4</span><div><p class="lesson-title">Vyřeš důvod ztrát</p><p class="lesson-desc">Silná menstruace není smůla – je za ní hormonální souvislost. Ukážu ti, kdy řešit příčinu, ne jen důsledky.</p></div></li>
+      </ul>
+      <div class="bonuses">
+        <p class="bonuses-title">Co dostaneš navíc</p>
+        <div class="bonus-item">Workbook s cyklickým plánem – co jíst a kdy</div>
+        <div class="bonus-item">Mini test „Kde mi železo utíká?"</div>
+        <div class="bonus-item">Laboratorní checklist + tabulka hodnot v lidské řeči</div>
+        <div class="bonus-item">2 rychlé šablony jídel – heme i neheme varianta</div>
+        <div class="bonus-item">Okamžitý přístup · Doručení na email do 5 minut</div>
+      </div>
+      <div class="course-cta-wrap">
+        <a href="https://www.zenskacyklicnost.com/ceny/payment/eyJpbnRlZ3JhdGlvbkRhdGEiOnt9LCJwbGFuSWQiOiI0OWQ0ZmZlYy1iODM0LTQ5ODctOGZlMi0zODI2NTEwYzVmNGUiLCJjaGVja291dEZsb3dJZCI6IjBkZWIxNTdmLTk3ZTMtNDNkMy05ZDcxLWRiYTMwYzE2NTk2YSJ9" class="cta-btn">Ano, chci Železnou strategii za 297 Kč</a>
+        <div class="safety-badges">
+          <span class="safety-badge">Bezpečná platba</span>
+          <span class="safety-badge">Okamžitý přístup</span>
+          <span class="safety-badge">Doručení na email</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- O MNĚ -->
+<section class="about-section">
+  <div class="about-inner">
+    <p class="about-label">Kdo tě tím provede</p>
+    <h2 class="about-name">Zdeňka Svobodová</h2>
+    <p class="about-credentials">Holistická koučka pro hormonální zdraví · Psychoneuroimunologie (IMH-C)<br>Certifikovaná brain-based koučka (ICF) · Poradkyně pro symptotermální metodu</p>
+    <p class="prose">Kombinuju vědu, ženskou cykličnost, výživu a praxi. Věci vysvětluju jednoduše – aby ses ve svém těle konečně vyznala.</p>
+    <p class="prose">Mám za sebou 200+ individuálních koučinků a vlastní zkušenost po vysazení hormonální antikoncepce. Vím, jaké to je, když ti někdo řekne „to je normální" – a ty cítíš, že není.</p>
+    <p class="prose" style="font-style:italic;color:var(--pink);">Neřeším jen symptomy. Jdu po tom, z čeho vznikají.</p>
+    <div class="testimonials">
+      <div class="testimonial"><p class="testimonial-text">„Srovnaná krev, menstruace, spánek, trávení. Překvapily mě moje krevní výsledky."</p><p class="testimonial-author">— Barbora K.</p></div>
+      <div class="testimonial"><p class="testimonial-text">„100% lepší vztah sama k sobě, mírnější příznaky PMS. Vím, jak o sebe pečovat tím správným způsobem."</p><p class="testimonial-author">— Alena B.</p></div>
+      <div class="testimonial"><p class="testimonial-text">„O 1000 % lepší. Mnohem více energie, zlepšení PMS, bez dlouhého špinění."</p><p class="testimonial-author">— Adéla K.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<div class="section">
+  <div class="ornament"><div class="ornament-line"></div><div class="ornament-dot"></div><div class="ornament-line"></div></div>
+  <p class="section-label">Nejčastější otázky</p>
+  <h2 class="section-title">Co tě možná <em>zajímá</em></h2>
+  <div class="faq-item"><p class="faq-q">Musím jíst maso?</p><p class="faq-a">Ne. Ale musíš mít plán. Ve videonávodu máš i veggie varianty a strategie pro vstřebávání – bez masa i bez stresu.</p></div>
+  <div class="faq-item"><p class="faq-q">Můžu si koupit železo v lékárně?</p><p class="faq-a">Ne naslepo. Železo se nikdy nedoplňuje bez testů z krve – ve videonávodu máš přesný checklist, co si nechat změřit a proč na tom záleží.</p></div>
+  <div class="faq-item"><p class="faq-q">Jak rychle uvidím výsledky?</p><p class="faq-a">Energie se může vrátit za 2–4 týdny, pokud dodržuješ strategii. Tělo umí překvapit, když dostane, co potřebuje.</p></div>
+  <div class="faq-item"><p class="faq-q">Je to složité?</p><p class="faq-a">Ne. Dostaneš jednoduché šablony jídel, které zvládneš za 15 minut. Krok za krokem, bez chaosu.</p></div>
+</div>
+
+<!-- FINÁLNÍ CTA -->
+<section class="final-cta">
+  <h2 class="final-cta-title">Změna nezačne,<br>dokud neuděláš <em>první krok.</em></h2>
+  <p class="final-cta-sub">Vyplnila jsi kvíz. Zastavila ses. Neignoruješ signály svého těla.</p>
+  <a href="https://www.zenskacyklicnost.com/ceny/payment/eyJpbnRlZ3JhdGlvbkRhdGEiOnt9LCJwbGFuSWQiOiI0OWQ0ZmZlYy1iODM0LTQ5ODctOGZlMi0zODI2NTEwYzVmNGUiLCJjaGVja291dEZsb3dJZCI6IjBkZWIxNTdmLTk3ZTMtNDNkMy05ZDcxLWRiYTMwYzE2NTk2YSJ9" class="cta-btn-light">Ano, chci Železnou strategii za 297 Kč</a>
+  <p class="ps-text">P.S. Problém není v tobě. Problém je, že tě nikdo nenaučil pracovat se železem v kontextu cyklu. Tohle je tvoje šance to změnit.</p>
+</section>
+
+<footer>
+  © 2025 Ženská Cykličnost · Všechna práva vyhrazena ·
+  <a href="#">Ochrana osobních údajů</a> · <a href="#">Obchodní podmínky</a> · <a href="#">Kontakt</a>
+</footer>
+
+</body>
+</html>
